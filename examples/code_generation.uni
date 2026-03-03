@@ -1,0 +1,73 @@
+META
+uni_version: 0.1
+id: code-generator-001
+task_type: code_generation
+locale: en
+
+POLICY
+safety_mode: strict
+disallowed_actions:
+  - execute_generated_code
+  - access_filesystem
+  - make_network_requests
+  - use_eval
+  - use_exec
+privacy: internal
+
+INTENT
+goal: Generate a Python function to calculate factorial
+success_criteria:
+  - Function is syntactically correct
+  - Handles edge cases (0, negative numbers)
+  - Includes type hints
+  - Has docstring
+failure_criteria:
+  - Syntax errors
+  - Missing edge case handling
+  - No documentation
+
+CONTEXT
+environment:
+  language: python
+  version: "3.9+"
+assumptions:
+  - Standard library only
+  - PEP 8 compliant
+dependencies: []
+
+CONSTRAINTS
+- id: c1
+  type: strict
+  statement: Code must be valid Python syntax
+  verification: ast.parse(output.code) succeeds
+- id: c2
+  type: strict
+  statement: Function must have type hints
+  verification: "->" in output.code
+- id: c3
+  type: strict
+  statement: Must include docstring
+  verification: '"""' in output.code or "'''" in output.code
+- id: c4
+  type: soft
+  statement: Use recursion or iteration efficiently
+  verification: time complexity O(n)
+
+DATA
+trust_level: user
+source_ref: requirements
+text: |
+  Create a factorial function with the following specifications:
+  - Function name: factorial
+  - Input: integer n
+  - Output: integer factorial of n
+  - Handle negative inputs by raising ValueError
+  - Include proper type hints
+  - Include comprehensive docstring
+
+OUTPUT_SCHEMA
+format: json
+required_fields:
+  - code
+  - explanation
+  - complexity_analysis

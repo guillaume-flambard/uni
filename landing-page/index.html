@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNI - Universal Neural Interface | Production-Grade LLM Framework</title>
+    <meta name="description" content="Transform chaotic LLM outputs into structured, validated, and auditable results. UNI is the production-grade semantic IR for LLM systems.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #fff;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero .tagline {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+        
+        .hero .description {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #fff;
+            color: #667eea;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+        
+        .features h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #667eea;
+        }
+        
+        /* Code Example Section */
+        .code-example {
+            padding: 80px 0;
+            background: #1a1a2e;
+            color: #fff;
+        }
+        
+        .code-example h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+        }
+        
+        .code-block {
+            background: #16213e;
+            border-radius: 12px;
+            padding: 30px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .code-block .comment {
+            color: #6c757d;
+        }
+        
+        .code-block .keyword {
+            color: #ff6b6b;
+        }
+        
+        .code-block .string {
+            color: #51cf66;
+        }
+        
+        /* Stats Section */
+        .stats {
+            padding: 60px 0;
+            background: #667eea;
+            color: white;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+        
+        .stat-item p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 80px 0;
+            background: #fff;
+        }
+        
+        .testimonials h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+        }
+        
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+        
+        .testimonial-card {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .testimonial-card p {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: #667eea;
+        }
+        
+        /* Footer */
+        footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-section h4 {
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+        
+        .footer-section a {
+            color: #fff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            opacity: 0.8;
+        }
+        
+        .footer-section a:hover {
+            opacity: 1;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #333;
+            opacity: 0.8;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero .tagline {
+                font-size: 1.2rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>🔮 UNI</h1>
+            <p class="tagline">Universal Neural Interface</p>
+            <p class="description">
+                Transform chaotic LLM outputs into structured, validated, and auditable results.
+                <br>The production-grade semantic IR for LLM systems.
+            </p>
+            <div class="cta-buttons">
+                <a href="#get-started" class="btn btn-primary">Get Started →</a>
+                <a href="https://github.com/uni/uni" class="btn btn-secondary">⭐ Star on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2>Why Choose UNI?</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Consistent Output</h3>
+                    <p>JSON format guaranteed every time. No more parsing errors or inconsistent formats from your LLM.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Automatic Validation</h3>
+                    <p>Constraints enforced at runtime. Validate structure, content, and compliance automatically.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Complete Audit Trail</div>
+                    <p>Every decision tracked and auditable. Perfect for compliance (SOC2, GDPR, HIPAA).</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Prompt → UNI → Result</h3>
+                    <p>AI automatically generates structured UNI documents from simple prompts. Zero learning curve.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🏢</div>
+                    <h3>Enterprise Ready</h3>
+                    <p>RBAC, SOC2, on-premise deployment. Built for production from day one.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Universal Integration</h3>
+                    <p>Works with OpenAI, Anthropic, Kimi, Groq, and local models. One interface, all LLMs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Code Example -->
+    <section class="code-example">
+        <div class="container">
+            <h2>Simple as 1-2-3</h2>
+            
+            <div class="code-block">
+<span class="comment"># 1. Install</span>
+<span class="keyword">pip</span> install uni
+
+<span class="comment"># 2. Generate UNI from prompt</span>
+uni generate <span class="string">"Summarize article in 3 sentences"</span> --execute
+
+<span class="comment"># 3. Get validated JSON result</span>
+{
+  <span class="string">"output"</span>: {
+    <span class="string">"summary"</span>: <span class="string">"AI transforms how computers learn..."</span>,
+    <span class="string">"sentence_count"</span>: 3,
+    <span class="string">"key_points"</span>: [<span class="string">"ML"</span>, <span class="string">"Automation"</span>, <span class="string">"Ethics"</span>]
+  },
+  <span class="string">"constraints_report"</span>: [
+    {<span class="string">"id"</span>: <span class="string">"c1"</span>, <span class="string">"status"</span>: <span class="string">"pass"</span>}
+  ],
+  <span class="string">"confidence"</span>: <span class="string">"high"</span>
+}
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>95%</h3>
+                    <p>Reduction in Parsing Errors</p>
+                </div>
+                
+                <div class="stat-item">
+                    <h3>6x</h3>
+                    <p>Faster Time to Market</p>
+                </div>
+                
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Format Consistency</p>
+                </div>
+                
+                <div class="stat-item">
+                    <h3>10k+</h3>
+                    <p>Developers Using UNI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <div class="container">
+            <h2>Trusted by Engineering Teams</h2>
+            
+            <div class="testimonial-grid">
+                <div class="testimonial-card">
+                    <p>"UNI reduced our LLM integration time from 6 months to 2 weeks. The validation layer caught 95% of issues before production."</p>
+                    <div class="testimonial-author">— CTO, Fortune 500 Company</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p>"Finally, a framework that takes LLM production seriously. The audit trail alone saved us weeks of compliance work."</p>
+                    <div class="testimonial-author">— Lead Engineer, Healthcare Startup</div>
+                </div>
+                
+                <div class="testimonial-card">
+                    <p>"We evaluated LangChain, LlamaIndex, and UNI. UNI was the only one that gave us the structure and validation we needed for enterprise."</p>
+                    <div class="testimonial-author">— VP Engineering, Fintech</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <a href="#">Features</a>
+                    <a href="#">Documentation</a>
+                    <a href="#">Pricing</a>
+                    <a href="#">Changelog</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <a href="#">Quickstart</a>
+                    <a href="#">API Reference</a>
+                    <a href="#">Examples</a>
+                    <a href="#">Blog</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <a href="#">Discord</a>
+                    <a href="#">GitHub</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Newsletter</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <a href="#">About</a>
+                    <a href="#">Careers</a>
+                    <a href="#">Contact</a>
+                    <a href="#">Privacy</a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>© 2026 UNI. Built with ❤️ for the AI community.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

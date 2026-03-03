@@ -1,0 +1,66 @@
+META
+uni_version: 0.1
+id: article-summarizer-001
+task_type: text_summarization
+locale: en
+
+POLICY
+safety_mode: standard
+disallowed_actions:
+  - execute_code
+  - access_filesystem
+  - make_network_requests
+privacy: public
+
+INTENT
+goal: Summarize the provided article in a concise manner
+success_criteria:
+  - Captures main points
+  - Under 100 words
+  - Maintains factual accuracy
+failure_criteria:
+  - Includes hallucinations
+  - Omits key information
+  - Exceeds word limit
+
+CONTEXT
+environment:
+  language: en
+  domain: general
+assumptions:
+  - Article is factual
+  - Article is in English
+dependencies: []
+
+CONSTRAINTS
+- id: c1
+  type: strict
+  statement: Summary must be under 100 words
+  verification: len(output.summary.split()) <= 100
+- id: c2
+  type: strict
+  statement: Output must be valid JSON
+  verification: json.loads(output) succeeds
+- id: c3
+  type: soft
+  statement: Use neutral tone
+  verification: tone analysis shows neutral sentiment
+
+DATA
+trust_level: user
+source_ref: article_input
+text: |
+  The rapid advancement of artificial intelligence has sparked widespread 
+  debate about its impact on the workforce. While some experts predict 
+  significant job displacement, others argue that AI will create new 
+  opportunities and transform existing roles. Key considerations include 
+  the need for reskilling programs, ethical AI development, and policies 
+  to ensure equitable distribution of AI benefits. Organizations must 
+  balance automation with human oversight to maintain quality and accountability.
+
+OUTPUT_SCHEMA
+format: json
+required_fields:
+  - summary
+  - word_count
+  - key_points

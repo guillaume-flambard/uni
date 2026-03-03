@@ -1,0 +1,121 @@
+version: '3.8'
+
+# Production Multi-Instance Setup
+# Scale avec: docker-compose -f docker-compose.prod.yml up --scale uni-api=5
+
+services:
+  # Load Balancer
+  nginx:
+    image: nginx:alpine
+    container_name: uni-nginx-prod
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.prod.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - uni-api
+    networks:
+      - uni-network
+    restart: always
+
+  # Application - Scalable
+  uni-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      - PORT=8000
+      - WORKERS=4
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=sqlite:///app/data/uni.db
+      - KIMI_API_KEY=${KIMI_API_KEY}
+      - LOG_LEVEL=warning
+    volumes:
+      - shared-data:/app/data
+    depends_on:
+      - redis
+    networks:
+      - uni-network
+    restart: always
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '0.5'
+          memory: 512M
+
+  # Redis Cluster
+  redis:
+    image: redis:7-alpine
+    container_name: uni-redis-prod
+    volumes:
+      - redis-data:/data
+    networks:
+      - uni-network
+    restart: always
+    command: redis-server --appendonly yes --maxmemory 512mb --maxmemory-policy allkeys-lru
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+
+  # PostgreSQL (optionnel - remplace SQLite)
+  postgres:
+    image: postgres:15-alpine
+    container_name: uni-postgres-prod
+    environment:
+      POSTGRES_USER: uni
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-uni_secure_password}
+      POSTGRES_DB: uni
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - uni-network
+    restart: always
+    profiles:
+      - postgres
+
+  # Monitoring
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: uni-prometheus-prod
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus-data:/prometheus
+    networks:
+      - uni-network
+    restart: always
+    profiles:
+      - monitoring
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: uni-grafana-prod
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - uni-network
+    restart: always
+    profiles:
+      - monitoring
+
+volumes:
+  shared-data:
+  redis-data:
+  postgres-data:
+  prometheus-data:
+  grafana-data:
+
+networks:
+  uni-network:
+    driver: bridge

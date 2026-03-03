@@ -1,0 +1,63 @@
+META
+uni_version: 0.1
+id: exemple-concret-001
+task_type: text_summarization
+locale: fr
+
+POLICY
+safety_mode: standard
+disallowed_actions:
+  - execute_code
+privacy: public
+
+INTENT
+goal: Résumer cet article sur l'IA en exactement 3 phrases courtes
+success_criteria:
+  - Exactement 3 phrases
+  - Langage simple (compréhensible par un enfant de 10 ans)
+  - Points clés inclus
+failure_criteria:
+  - Plus ou moins de 3 phrases
+  - Trop technique
+
+CONTEXT
+environment:
+  langue: français
+  niveau: débutant
+domaine: technologie
+
+CONSTRAINTS
+- id: nombre-phrases
+  type: strict
+  statement: Doit contenir exactement 3 phrases
+  verification: sentence_count == 3
+
+- id: longueur
+  type: strict
+  statement: Maximum 20 mots par phrase
+  verification: max_words_per_sentence <= 20
+
+- id: simplicite
+  type: soft
+  statement: Utiliser un vocabulaire simple
+  verification: readability_score > 80
+
+DATA
+trust_level: user
+source_ref: article-demo
+text: |
+  L'intelligence artificielle transforme profondément notre société.
+  Les algorithmes d'apprentissage automatique permettent aux ordinateurs 
+  d'analyser d'énormes quantités de données et de prendre des décisions
+  autonomes dans de nombreux domaines comme la médecine, la finance
+  et les transports. Cette technologie promet de résoudre des problèmes
+  complexes mais soulève aussi des questions éthiques importantes
+  concernant la vie privée et l'emploi. Les experts prédisent que
+  l'IA continuera de se développer rapidement dans les années à venir.
+
+OUTPUT_SCHEMA
+format: json
+required_fields:
+  - resume
+  - nombre_de_phrases
+  - mots_cles
